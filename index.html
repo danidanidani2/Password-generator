@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+    <title>Quantum Password Generator</title>
+  </head>
+  <body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1><i class="fas fa-lock"></i> Quantum Password Generator</h1>
+        <p>Create strong, secure passwords instantly</p>
+      </div>
+
+      <!-- Password Result -->
+      <div class="result-container">
+        <span id="result" class="password-text">Your password will appear here</span>
+        <div class="result-actions">
+          <button class="btn btn-icon" id="refresh" title="Generate new password">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+          <button class="btn btn-icon" id="clipboard" title="Copy to clipboard">
+            <i class="far fa-clipboard"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Password Strength -->
+      <div class="strength-container">
+        <div class="strength-label">
+          <span>Password Strength:</span>
+          <span id="strength-text">None</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-progress" id="strength-progress"></div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings">
+        <div class="setting">
+          <div class="setting-info">
+            <label for="length">Password Length</label>
+            <span class="value-display" id="length-value">20</span>
+          </div>
+          <input type="range" id="length" min="4" max="50" value="20" class="slider">
+        </div>
+
+        <div class="setting-toggle">
+          <div class="toggle-label">
+            <i class="fas fa-font"></i>
+            <span>Uppercase Letters</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="uppercase" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <div class="setting-toggle">
+          <div class="toggle-label">
+            <i class="fas fa-font"></i>
+            <span>Lowercase Letters</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="lowercase" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <div class="setting-toggle">
+          <div class="toggle-label">
+            <i class="fas fa-hashtag"></i>
+            <span>Numbers</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="numbers" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <div class="setting-toggle">
+          <div class="toggle-label">
+            <i class="fas fa-asterisk"></i>
+            <span>Symbols</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="symbols" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Advanced Options -->
+        <div class="advanced-options">
+          <div class="advanced-header">
+            <span>Advanced Options</span>
+            <i class="fas fa-chevron-down" id="advanced-toggle"></i>
+          </div>
+          <div class="advanced-content" id="advanced-content">
+            <div class="setting-toggle">
+              <div class="toggle-label">
+                <i class="fas fa-ban"></i>
+                <span>Exclude Similar Characters</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="exclude-similar">
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+            <div class="setting-toggle">
+              <div class="toggle-label">
+                <i class="fas fa-redo"></i>
+                <span>Allow Repeated Characters</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="allow-repeat" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <button class="btn btn-primary" id="generate">
+          <i class="fas fa-bolt"></i>
+          Generate Password
+        </button>
+        <button class="btn btn-secondary" id="save-config">
+          <i class="fas fa-save"></i>
+          Save Settings
+        </button>
+      </div>
+
+      <!-- Password History -->
+      <div class="history-container">
+        <div class="history-header">
+          <h3><i class="fas fa-history"></i> Recent Passwords</h3>
+          <button class="btn btn-text" id="clear-history">
+            Clear All
+          </button>
+        </div>
+        <div class="history-list" id="history-list">
+          <!-- History items will be added here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+      <span class="notification-text"></span>
+      <i class="fas fa-times notification-close"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
